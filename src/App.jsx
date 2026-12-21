@@ -1,6 +1,7 @@
-﻿// src/App.jsx (Iterasi 2: + ItemList)
+// src/App.jsx
 import { useState, useEffect } from 'react';
 import './App.css';
+import SummaryBar from './components/SummaryBar';
 import ItemForm from './components/ItemForm';
 import ItemList from './components/ItemList';
 
@@ -57,10 +58,14 @@ function App() {
         <h1>Inventaris Pribadi</h1>
         <p>Manajemen Barang Pribadi — Rezky Rizqullah (243040037)</p>
       </header>
+
+      <SummaryBar items={items} />
+
       <section className="kartu">
         <h2>Tambah Barang Baru</h2>
         <ItemForm onAddItem={handleAddItem} />
       </section>
+
       <section className="kartu">
         <h2>Daftar Inventaris</h2>
         <ItemList
