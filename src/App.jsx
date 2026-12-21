@@ -1,7 +1,8 @@
-﻿// src/App.jsx (Iterasi 1: + ItemForm)
+﻿// src/App.jsx (Iterasi 2: + ItemList)
 import { useState, useEffect } from 'react';
 import './App.css';
 import ItemForm from './components/ItemForm';
+import ItemList from './components/ItemList';
 
 const DEFAULT_ITEMS = [
   { id: 1, name: 'Laptop Asus Vivobook', category: 'Elektronik', quantity: 1, condition: 'Baik' },
@@ -23,6 +24,33 @@ function App() {
     setItems([...items, newItem]);
   };
 
+  const handleUpdateQty = (id, delta) => {
+    setItems(
+      items.map((item) =>
+        item.id === id
+          ? { ...item, quantity: Math.max(1, item.quantity + delta) }
+          : item
+      )
+    );
+  };
+
+  const handleToggleCondition = (id) => {
+    setItems(
+      items.map((item) =>
+        item.id === id
+          ? {
+              ...item,
+              condition: item.condition === 'Baik' ? 'Perlu Perbaikan' : 'Baik',
+            }
+          : item
+      )
+    );
+  };
+
+  const handleDeleteItem = (id) => {
+    setItems(items.filter((item) => item.id !== id));
+  };
+
   return (
     <div className="wadah">
       <header className="header-app">
@@ -35,7 +63,12 @@ function App() {
       </section>
       <section className="kartu">
         <h2>Daftar Inventaris</h2>
-        <p>Total jenis barang tersimpan: {items.length}</p>
+        <ItemList
+          items={items}
+          onUpdateQty={handleUpdateQty}
+          onToggleCondition={handleToggleCondition}
+          onDeleteItem={handleDeleteItem}
+        />
       </section>
     </div>
   );
